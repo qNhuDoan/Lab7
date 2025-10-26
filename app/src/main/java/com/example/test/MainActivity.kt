@@ -149,14 +149,13 @@ fun addProductToFirebase(
         imageUrl = imageUrl
     )
 
-    // ✅ Chỉ thêm 1 lần và cập nhật productID sau khi thêm
     collection.add(product)
         .addOnSuccessListener { docRef ->
             docRef.update("productID", docRef.id)
-            Toast.makeText(context, "✅ Đã thêm sản phẩm!", Toast.LENGTH_SHORT).show()
+            Toast.makeText(context, "Đã thêm sản phẩm!", Toast.LENGTH_SHORT).show()
         }
         .addOnFailureListener { e ->
-            Toast.makeText(context, "❌ Lỗi khi thêm: ${e.message}", Toast.LENGTH_LONG).show()
+            Toast.makeText(context, "Lỗi khi thêm: ${e.message}", Toast.LENGTH_LONG).show()
             e.printStackTrace()
         }
 }

@@ -56,7 +56,6 @@ class UpdateProductActivity : ComponentActivity() {
                         modifier = Modifier.fillMaxWidth(),
                         horizontalAlignment = Alignment.CenterHorizontally
                     ) {
-                        // ✅ Các ô nhập liệu có chiều cao đồng đều
                         TextField(
                             value = name.value,
                             onValueChange = { name.value = it },
@@ -97,7 +96,6 @@ class UpdateProductActivity : ComponentActivity() {
                                 .padding(top = 8.dp)
                         )
 
-                        // ✅ Nút cập nhật
                         Button(
                             onClick = {
                                 updateProductToFirebase(
@@ -122,7 +120,7 @@ class UpdateProductActivity : ComponentActivity() {
     }
 }
 
-// ✅ Hàm cập nhật Firestore
+
 fun updateProductToFirebase(
     id: String?,
     name: String,
